@@ -1,0 +1,7 @@
+{
+  "name": "my-pi",
+  "private": true,
+  "pi": {
+    "skills": ["./skills"]
+  }
+}

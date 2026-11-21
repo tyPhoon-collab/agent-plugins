@@ -1,12 +1,12 @@
 # agent-plugins
 
-Agent plugin marketplace repository for Codex, Antigravity (AGY), and oh-my-pi extensions.
+Agent plugin marketplace repository for Codex, Antigravity (AGY), Pi, and oh-my-pi extensions.
 
 This repository packages lifecycle hooks, reusable skills, rules, and tooling defaults across AI coding agents:
 - **`plugins/my-codex`**: Extensions for OpenAI Codex.
 - **`plugins/my-agy`**: Extensions for Google Antigravity (AGY).
 - **`plugins/my-omp`**: Extensions for oh-my-pi (OMP).
-- **`skills/`**: Source of truth for shared agent-agnostic skills, copied into each plugin for distribution.
+- **`skills/`**: Source of truth for shared agent-agnostic skills. Pi reads this directory directly; the other plugins distribute copies.
 
 ## Included capabilities
 
@@ -53,6 +53,16 @@ npx skills add tyPhoon-collab/agent-plugins
 Update installed skills with `npx skills update`.
 
 外部 skill の導入用スクリプト: [`scripts/install-external-skills.sh`](scripts/install-external-skills.sh)
+
+### For Pi
+
+Run the same command to install or update the shared skills:
+
+```sh
+pi install git:github.com/tyPhoon-collab/agent-plugins
+```
+
+This installs the shared skills only. External skills and CLI tools are installed separately.
 
 ### For Codex
 

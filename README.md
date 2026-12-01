@@ -13,7 +13,7 @@ This repository packages lifecycle hooks, reusable skills, rules, and tooling de
 - **Lifecycle hooks**: Play local sounds for approval requests and completed turns (`afplay` on macOS).
 - **`my-principles`**: Apply shared personal principles for investigation, implementation, review, documentation, tests, and tools. Invoke it from each harness's instruction file; keep harness-specific customization there.
 - **`compact`**: Keep Japanese chat replies concise while preserving technical content and safety-critical detail.
-- **`before-after`**: Compare states, methods, options, or results in a table, then add a one-line takeaway. Use `show-me` for visuals and `den-show-me` for Den display when helpful.
+- **`before-after`**: Compare states, methods, options, or results in a table, then add a one-line takeaway.
 - **`eli5`**: Explain topics from first principles in simple language, using visual structure when it improves understanding.
 - **`commit-message`**: Use `type: 日本語の概要` commit messages with Conventional Commits types when a project has no more specific rule.
 - **`use-mise`**: Treat `mise.toml` as the source of truth for project tool versions and environment setup while leaving task execution to just.
@@ -24,10 +24,6 @@ This repository packages lifecycle hooks, reusable skills, rules, and tooling de
 - **`worktree-finish`**: Merge and remove a completed Worktrunk worktree.
 - **`worktree-cleanup`**: Review and remove completed Worktrunk worktrees in batches.
 - **`rebase`**: Rebase safely, using `--autostash` when tracked local changes exist.
-- **`den-show-me`**: Render show-me results as temporary HTML and display them in a Den Web Board.
-- **`den-open-nvim`**: Open a specified file in Neovim in a Den Terminal Board, reusing a Board recorded in the conversation for the same target.
-- **`den-open-hunk`**: Open git diff in Hunk in a Den Terminal Board, reusing a Board recorded in the conversation for the same target.
-- **`den-open-yazi`**: Open a directory in Yazi in a Den Terminal Board, reusing a Board recorded in the conversation for the same target.
 
 ## Install & Usage
 

@@ -20,5 +20,5 @@ fast-forward merge, and removes the completed worktree. Stop and report any
 failure. If it succeeds, do not run additional verification commands. Do not
 create commits, resolve conflicts, or use `wt remove -f` or `wt remove -D`.
 
-For creating or moving worktrees, use `$worktree-switch`. For periodic review
-and batch cleanup, use `$worktree-cleanup`.
+For creating or moving worktrees, use the `worktree-switch` skill. For periodic review
+and batch cleanup, use the `worktree-cleanup` skill.

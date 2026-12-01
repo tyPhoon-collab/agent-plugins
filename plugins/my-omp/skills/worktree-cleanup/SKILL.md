@@ -39,8 +39,8 @@ wt remove --foreground --format json <branch>...
 - Never use `--force-delete` (`-D`) unless the user explicitly confirms
   deleting an unmerged branch.
 - Use `--no-delete-branch` when removing the worktree but keeping its branch.
-- Do not remove the current worktree. Codex's `workdir` does not automatically
-  move after `wt remove`, and later commands may target a deleted path.
+- Do not remove the current worktree. The agent's working directory does not
+  automatically move after `wt remove`, and later commands may target a deleted path.
 - Do not treat age alone as evidence that a worktree is safe to remove.
 
-For creating or switching worktrees, use `$worktree-switch`.
+For creating or switching worktrees, use the `worktree-switch` skill.

@@ -1,11 +1,11 @@
 ---
 name: worktree-switch
-description: Use Worktrunk (`wt switch`) safely from Codex when creating, switching, or moving in-progress work into Git worktrees, including uncommitted changes. Trigger when the user asks to use Worktrunk, `wt switch`, create a worktree for an agent task, prepare branch-isolated work, or move current changes into a new worktree.
+description: Use Worktrunk (`wt switch`) safely when creating, switching, or moving in-progress work into Git worktrees, including uncommitted changes. Trigger when the user asks to use Worktrunk, `wt switch`, create a worktree for an agent task, prepare branch-isolated work, or move current changes into a new worktree.
 ---
 
 # Worktree Switch
 
-Use `wt switch` with `--no-cd` from Codex. Codex can access the created worktree path normally, but its tool cwd does not automatically move.
+Use `wt switch` with `--no-cd`. An agent can access the created worktree path normally, but its shell working directory does not automatically move.
 
 ## Workflow
 
@@ -43,7 +43,7 @@ If `--create` fails because the branch exists, retry without `--create`.
 ## After Switching
 
 - Parse the returned `path` as the worktree root. If stdout has extra human-readable lines, use the JSON object line.
-- Run subsequent commands with `workdir` set to that path.
+- Run subsequent commands against that path (using the tool's working directory option, `-C <path>`, or `cd <path>`).
 - Edit files under that path directly; it is a normal sibling worktree directory.
 
-For periodic cleanup of completed worktrees, use `$worktree-cleanup`.
+For periodic cleanup of completed worktrees, use the `worktree-cleanup` skill.

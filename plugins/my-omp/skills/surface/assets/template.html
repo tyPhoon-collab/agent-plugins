@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surface — タイトル</title>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #282828;
+      --surface: #32302f;
+      --surface-subtle: #3c3836;
+      --border: #504945;
+      --border-strong: #665c54;
+      --text: #ebdbb2;
+      --text-muted: #a89984;
+      --accent: #83a598;
+      --accent-soft: rgba(131, 165, 152, 0.16);
+      --ok: #b8bb26;
+      --ok-soft: rgba(184, 187, 38, 0.16);
+      --warn: #fabd2f;
+      --warn-soft: rgba(250, 189, 47, 0.16);
+      --danger: #fb4934;
+      --danger-soft: rgba(251, 73, 52, 0.16);
+      --code-bg: #1d2021;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fbf1c7;
+      --surface: #f9f5d7;
+      --surface-subtle: #ebdbb2;
+      --border: #d5c4a1;
+      --border-strong: #bdae93;
+      --text: #3c3836;
+      --text-muted: #665c54;
+      --accent: #076678;
+      --accent-soft: rgba(7, 102, 120, 0.12);
+      --ok: #79740e;
+      --ok-soft: rgba(121, 116, 14, 0.13);
+      --warn: #b57614;
+      --warn-soft: rgba(181, 118, 20, 0.14);
+      --danger: #9d0006;
+      --danger-soft: rgba(157, 0, 6, 0.12);
+      --code-bg: #f2e5bc;
+      --shadow: 0 1px 2px rgba(60, 56, 54, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 4px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 650;
+      line-height: 1.3;
+      margin: 0 0 6px;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .theme-toggle {
+      flex-shrink: 0;
+      appearance: none;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge--accent { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .badge--ok     { background: var(--ok-soft);     border-color: transparent; color: var(--ok); }
+    .badge--warn   { background: var(--warn-soft);   border-color: transparent; color: var(--warn); }
+    .badge--danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+
+    /* Sections */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .callout--ok     { border-left-color: var(--ok); }
+    .callout--warn   { border-left-color: var(--warn); }
+    .callout--danger { border-left-color: var(--danger); }
+
+    .callout-title {
+      font-size: 13px;
+      font-weight: 650;
+      margin: 0 0 4px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 650;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .card li + li {
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Code & Pre */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Diagram / Mermaid */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .mermaid-fallback {
+      margin-top: 8px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Surface / 認識合わせ</p>
+        <h1><!-- タイトル --></h1>
+        <p class="lead"><!-- 一言要約 --></p>
+        <div class="meta-row">
+          <span class="badge badge--accent"><!-- ステータス --></span>
+          <span class="badge"><!-- 対象コンテキスト --></span>
+        </div>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle">Theme: Dark</button>
+    </header>
+
+    <!-- 冒頭: 確認したい論点・前提 -->
+    <div class="callout callout--warn">
+      <p class="callout-title">確認したいこと</p>
+      <p><!-- ユーザに判断・確認してほしい要点 --></p>
+    </div>
+
+    <!-- セクション例: 図解 (Mermaid) -->
+    <section class="section">
+      <h2 class="section-title">構造・フロー</h2>
+      <div class="diagram-card">
+        <div class="mermaid">
+flowchart LR
+  A[入力] --> B[処理]
+  B --> C[出力]
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション例: 比較表 (Before / After 等) -->
+    <section class="section">
+      <h2 class="section-title">比較</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>観点</th>
+              <th>Before</th>
+              <th>After</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><!-- 観点 --></td>
+              <td><!-- Before --></td>
+              <td><!-- After --></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- セクション例: カード -->
+    <section class="section">
+      <h2 class="section-title">論点・選択肢</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3 class="card-title">案 A <span class="badge badge--ok">推奨</span></h3>
+          <p><!-- 説明 --></p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">案 B</h3>
+          <p><!-- 説明 --></p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Generated for shared understanding</span>
+      <span id="rendered-at"></span>
+    </footer>
+  </main>
+
+  <script type="module">
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+    let currentTheme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+
+    const mermaidBlocks = Array.from(document.querySelectorAll(".mermaid"));
+    const mermaidSources = mermaidBlocks.map((el) => el.textContent || "");
+    let mermaidLib = null;
+
+    function getMermaidConfig(theme) {
+      const isDark = theme === "dark";
+      return {
+        startOnLoad: false,
+        theme: "base",
+        securityLevel: "strict",
+        themeVariables: isDark
+          ? {
+              background: "#32302f",
+              primaryColor: "#3c3836",
+              primaryTextColor: "#ebdbb2",
+              primaryBorderColor: "#83a598",
+              lineColor: "#a89984",
+              secondaryColor: "#504945",
+              tertiaryColor: "#282828"
+            }
+          : {
+              background: "#f9f5d7",
+              primaryColor: "#ebdbb2",
+              primaryTextColor: "#3c3836",
+              primaryBorderColor: "#076678",
+              lineColor: "#665c54",
+              secondaryColor: "#d5c4a1",
+              tertiaryColor: "#fbf1c7"
+            }
+      };
+    }
+
+    async function renderMermaid(theme) {
+      if (!mermaidLib || mermaidBlocks.length === 0) return;
+      mermaidBlocks.forEach((el, i) => {
+        el.removeAttribute("data-processed");
+        el.textContent = mermaidSources[i];
+      });
+      mermaidLib.initialize(getMermaidConfig(theme));
+      await mermaidLib.run({ nodes: mermaidBlocks });
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      root.setAttribute("data-theme", theme);
+      if (toggle) {
+        toggle.textContent = `Theme: ${theme === "dark" ? "Dark" : "Light"}`;
+      }
+      renderMermaid(theme);
+    }
+
+    toggle?.addEventListener("click", () => {
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    const renderedAt = document.getElementById("rendered-at");
+    if (renderedAt) {
+      renderedAt.textContent = new Date().toLocaleString("ja-JP");
+    }
+
+    if (mermaidBlocks.length > 0) {
+      try {
+        const mod = await import(
+          "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs"
+        );
+        mermaidLib = mod.default;
+        await renderMermaid(currentTheme);
+      } catch (_err) {
+        mermaidBlocks.forEach((el, i) => {
+          const pre = document.createElement("pre");
+          pre.className = "mermaid-fallback";
+          const code = document.createElement("code");
+          code.textContent = mermaidSources[i].trim();
+          pre.appendChild(code);
+          el.replaceWith(pre);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

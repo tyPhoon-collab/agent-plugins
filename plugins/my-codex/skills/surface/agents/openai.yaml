@@ -1,0 +1,4 @@
+interface:
+  display_name: "Surface"
+  short_description: "Choose a Koma surface and render unified Gruvbox HTML views."
+  default_prompt: "Use $surface to choose the right Koma surface and keep HTML outputs consistent."

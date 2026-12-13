@@ -1,7 +1,7 @@
 {
   "name": "my-codex",
-  "version": "0.17.0",
-  "description": "Custom Codex extensions for agent workflows, including shared personal working principles, skills, hooks, beginner-friendly explanations, concise Japanese chat replies, Before/After comparisons, Koma surface selection with unified Gruvbox HTML views, worktree switch, finish, cleanup, rebase guidance, commit message guidance, uv usage guidance, and Vite+ (vp) toolchain guidance.",
+  "version": "0.18.0",
+  "description": "Custom Codex extensions for agent workflows, including shared personal working principles, skills, hooks, beginner-friendly explanations, concise Japanese chat replies, Before/After comparisons, Koma surface selection with unified Gruvbox HTML views, Koma-based multi-agent orchestration, worktree switch, finish, cleanup, rebase guidance, commit message guidance, uv usage guidance, and Vite+ (vp) toolchain guidance.",
   "skills": "./skills/",
   "author": {
     "name": "Agent Plugins Maintainers"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "My Codex",
     "shortDescription": "Custom extensions for Codex workflows.",
-    "longDescription": "My Codex packages custom Codex workflow extensions, including shared personal working principles, lifecycle hooks, beginner-friendly explanations, concise Japanese chat replies, Before/After comparisons with one-line takeaways, Koma surface selection with unified Gruvbox HTML views, project tooling skills, worktree switch, finish, cleanup, rebase guidance, commit message guidance, uv usage guidance, and Vite+ (vp) toolchain guidance.",
+    "longDescription": "My Codex packages custom Codex workflow extensions, including shared personal working principles, lifecycle hooks, beginner-friendly explanations, concise Japanese chat replies, Before/After comparisons with one-line takeaways, Koma surface selection with unified Gruvbox HTML views, Koma-based multi-agent orchestration, project tooling skills, worktree switch, finish, cleanup, rebase guidance, commit message guidance, uv usage guidance, and Vite+ (vp) toolchain guidance.",
     "developerName": "Agent Plugins Maintainers",
     "category": "Productivity",
     "capabilities": [
@@ -20,6 +20,7 @@
       "Compact Japanese chat replies",
       "Before/After comparisons",
       "Koma surface selection and unified HTML views",
+      "Koma-based multi-agent orchestration",
       "Commit message guidance",
       "Worktree lifecycle guidance",
       "Worktree finish guidance",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Koma Swarm"
+  short_description: "Orchestrate parallel agents on Koma."
+  default_prompt: "Use $koma-swarm to orchestrate parallel worker agents on Koma with a shared board."

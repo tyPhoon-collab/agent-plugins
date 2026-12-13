@@ -11,6 +11,7 @@ This repository packages lifecycle hooks, reusable skills, rules, and tooling de
 ## Included capabilities
 
 - **Lifecycle hooks**: Play local sounds for approval requests and completed turns (`afplay` on macOS).
+- **RTK command rewrite**: Rewrite verbose bash commands via `rtk` in Codex, Antigravity (AGY), and Pi.
 - **`my-principles`**: Apply shared personal principles for investigation, implementation, review, documentation, tests, and tools. Invoke it from each harness's instruction file; keep harness-specific customization there.
 - **`compact`**: Keep Japanese chat replies concise while preserving technical content and safety-critical detail.
 - **`before-after`**: Compare states, methods, options, or results in a table, then add a one-line takeaway.
@@ -52,13 +53,13 @@ Update installed skills with `npx skills update`.
 
 ### For Pi
 
-Run the same command to install or update the shared skills:
+Install the shared skills and Pi extensions:
 
 ```sh
 pi install git:github.com/tyPhoon-collab/agent-plugins
 ```
 
-This installs the shared skills only. External skills and CLI tools are installed separately.
+This installs the shared skills and the Pi RTK extension (`extensions/rtk.ts`, requires `rtk >= 0.23.0` in `PATH`; disabled automatically when missing). External skills and CLI tools are installed separately.
 
 ### For Codex
 

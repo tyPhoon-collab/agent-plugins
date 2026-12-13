@@ -2,6 +2,7 @@
   "name": "my-pi",
   "private": true,
   "pi": {
-    "skills": ["./skills"]
+    "skills": ["./skills"],
+    "extensions": ["./extensions"]
   }
 }

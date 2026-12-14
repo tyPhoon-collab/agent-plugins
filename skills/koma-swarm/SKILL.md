@@ -22,7 +22,7 @@ Coordinator は計画・指示・監視・統合に専念し、個別の調査�
    単独編集や読み取り専用の調査・レビューは対象に応じた適切なディレクトリを使う。
 
 3. **指示書経由でワーカーを起動する**
-   各ワーカーの指示書（`brief-<name>.md`）に専用出力先（`out-<name>.md`）を書き、`koma terminal new` で起動する。
+   各ワーカーの指示書（`brief-<name>.md`）に専用出力先（`out-<name>.md`）を書き、`koma terminal new` で対話モードのまま起動する。
    取得した `koma_id` を `board.md` に記録する。
    同じ作業の続行・追加依頼では、`board.md` の既存 Koma を `koma terminal send` / `press` で再利用する。
 

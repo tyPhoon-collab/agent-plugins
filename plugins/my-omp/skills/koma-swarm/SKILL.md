@@ -27,9 +27,8 @@ Coordinator は計画・指示・監視・統合に専念し、個別の調査�
    同じ作業の続行・追加依頼では、`board.md` の既存 Koma を `koma terminal send` / `press` で再利用する。
 
 4. **全ワーカーの完了まで監視・介入する**
-   まず `koma status list` で状態を確認し、詳細が必要なときだけ `koma terminal text --lines 20` を見る。
-   コンテキスト圧迫を避けるため、十分な間隔を空けて確認する。
-   追加指示やキー操作は `koma terminal send` / `press` で送る。
+   `koma status wait` で完了または要介入まで待機する（`idle` に戻る CLI は `--state idle,done,blocked,error` を指定する）。
+   詳細確認や介入が必要なときだけ `koma terminal text --lines 20` を見て、`koma terminal send` / `press` を送る。
    全ワーカーの完了と出力を確認してから次へ進む。
 
 5. **統合して結果を共有する**

@@ -13,6 +13,8 @@ against the feature worktree path, not the default or target worktree:
 
 ```sh
 wt -C <feature-worktree-path> merge --no-commit --no-squash
+# For a non-default target branch:
+wt -C <feature-worktree-path> merge <target-branch> --no-commit --no-squash
 ```
 
 This keeps existing commits, lets Worktrunk perform its normal rebase and

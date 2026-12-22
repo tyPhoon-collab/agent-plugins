@@ -11,7 +11,7 @@ This repository packages lifecycle hooks, reusable skills, rules, and tooling de
 ## Included capabilities
 
 - **Lifecycle hooks**: Play local sounds for approval requests and completed turns (`afplay` on macOS).
-- **RTK command rewrite**: Rewrite verbose bash commands via `rtk` in Codex, Antigravity (AGY), and Pi.
+- **squeez integration**: Compress verbose command/tool output via `squeez` (`squeez hook codex-pre-tool-use` in Codex, `extensions/squeez.ts` in Pi, and manual `squeez wrap` guidance in AGY).
 - **`my-principles`**: Apply shared personal principles for investigation, implementation, review, documentation, tests, and tools. Invoke it from each harness's instruction file; keep harness-specific customization there.
 - **`compact`**: Keep Japanese chat replies concise while preserving technical content and safety-critical detail.
 - **`before-after`**: Compare states, methods, options, or results in a table, then add a one-line takeaway.
@@ -61,7 +61,7 @@ Install the shared skills and Pi extensions:
 pi install git:github.com/tyPhoon-collab/agent-plugins
 ```
 
-This installs the shared skills and the Pi RTK extension (`extensions/rtk.ts`, requires `rtk >= 0.23.0` in `PATH`; disabled automatically when missing). External skills and CLI tools are installed separately.
+This installs the shared skills and the Pi squeez extension (`extensions/squeez.ts`, requires `squeez` in `PATH` or `~/.claude/squeez/bin/squeez` / `~/.pi/agent/squeez/bin/squeez`). Prefix a command with `--no-squeez ` to bypass wrapping in Codex/Pi hooks. External skills and CLI tools are installed separately.
 
 ### For Codex
 

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "rtk hook codex"
+            "command": "squeez hook codex-pre-tool-use"
           }
         ]
       }

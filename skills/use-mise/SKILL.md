@@ -9,8 +9,7 @@ Use mise for project tool versions and environment setup. Let just handle projec
 
 ## Command Execution
 
-- Run commands normally without special handling for mise. Avoid `mise exec`.
-- If `mise exec` appears necessary, explain why and ask the user before using it, unless the user has already requested it.
+- For commands that depend on mise-managed tools or `[env]`, use `mise exec -- <command>` when the shell is not activated for the target directory (e.g., non-interactive/sandboxed shells or other worktrees).
 - Never include `mise exec` in project documentation or command examples.
 
 ## Project Orientation
